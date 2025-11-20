@@ -1,0 +1,155 @@
+:root {
+    --primColor: #f9fafc;
+    --secoColor: #555555;
+    --cornerRad: 4px;
+  }
+  body {
+    background-color: var(--primColor);
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 20px;
+    background-color: #2d6d4a;
+      font-family: 'Poppins', sans-serif;
+      color: #333;
+      margin: 50px;
+  }
+  details {
+    margin: 40px;
+  }
+  .contenedor{
+    display: flex;
+    align-items: center;
+    gap:30px;
+    background-color: rgb(248, 251, 252);
+    padding: 25px 35px;
+
+  }
+  .descripcion {
+      font-size: 22px;
+      font-weight: 500;
+      line-height: 1.4;
+      text-align: justify;
+    }
+    .texto{
+        flex: 1;
+    }
+
+    .titulo {
+      font-size: 30px;
+      font-weight: 600;
+      color: #1a73e8;
+      margin-bottom: 10px;
+    }
+  summary {
+    writing-mode: vertical-lr;
+    text-align: center;
+    padding: 12px 10px;
+    width: 23px;
+    height: 17px;
+    background-color: var(--primColor);
+    border: 2px solid var(--secoColor);
+    border-radius: var(--cornerRad);
+    color: var(--secoColor);
+    cursor: pointer;
+    user-select: none;
+    outline: none;
+    transition: transform 200ms ease-in-out 0s;
+  }
+  summary::before,
+  summary::after {
+    position: static;
+    top: 0;
+    left: 0;
+  }
+  summary::before {
+    content: "";
+  }
+  summary::after {
+    content: "III";
+    letter-spacing: -1px;
+  }
+  summary:hover {
+    transform: scale(1.1);
+  }
+  summary::marker {
+    font-size: 0;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  details[open] .menu {
+    animation-name: menuAnim;
+  }
+  details[open] summary::before {
+    content: "X";
+  }
+  details[open] summary::after {
+    content: "";
+  }
+  .menu {
+    height: 0;
+    width: fit-content;
+    border-radius: var(--cornerRad);
+    background-color: var(--primColor);
+    box-shadow: 0 4px 12px 0 rgba(0, 0, 0, 0.2);
+    margin-top: 8px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: hidden;
+    animation: closeMenu 300ms ease-in-out forwards;
+  }
+  .menu a {
+    padding: 12px 24px;
+    margin: 0 16px;
+    color: var(--secoColor);
+    border-bottom: 2px solid rgba(0, 0, 0, 0.1);
+    text-decoration: none;
+    text-align: center;
+    transition: filter 200ms linear 0s;
+  }
+  .menu a:nth-of-type(1) {
+    padding-top: 24px;
+  }
+  .menu a:nth-last-of-type(1) {
+    border-bottom: none;
+  }
+  .menu a:hover {
+    filter: brightness(200%);
+  }
+  details::before {
+    content: "← Da click aquì";
+    color: var(--secoColor);
+    position: absolute;
+    margin-left: 80px;
+    padding: 10px 10px;
+    opacity: 0.4;
+  }
+  details[open]::before {
+    animation: fadeMe 300ms linear forwards;
+  }
+  @keyframes menuAnim {
+    0% {
+      height: 0;
+    }
+    100% {
+      height: 312px;
+    }
+  }
+  @keyframes fadeMe {
+    0% {
+      opacity: 0.4;
+    }
+    100% {
+      opacity: 0;
+    }
+
+  }
+  .form-container {
+    /* Estilo del contenedor del formulario */
+    background-color: #8ba0ce;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(68, 163, 119, 0.1);
+    text-align: center; /* Centra el texto y los elementos inline (como los botones) */
+    width: 300px;
+}
